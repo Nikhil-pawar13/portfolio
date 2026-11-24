@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), "Instrument Sans", -apple-system, sans-serif;
+  --font-serif: var(--font-serif), "Instrument Serif", Georgia, serif;
+}
+
+@layer base {
+  :root {
+    --background: #0B0B0A;
+    --background-secondary: #141310;
+    --background-card: #181714;
+    --background-elevated: #201E1A;
+    --foreground: #F1EEE8;
+    --foreground-muted: #B6B0A7;
+    --foreground-subtle: #7A756D;
+    --accent: #8C2634;
+    --accent-bright: #D64B51;
+    --accent-glow: rgba(214, 75, 81, 0.22);
+    --warm-neutral: #C3A77D;
+    --warm-bronze: #8F7650;
+    --border-subtle: rgba(241, 238, 232, 0.09);
+    --border-hover: rgba(214, 75, 81, 0.4);
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* ~17px body */
+    line-height: 1.7;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #F1EEE8;
+  }
+}
+
+/* Typography Utility Classes */
+.font-serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-sans {
+  font-family: var(--font-sans), -apple-system, sans-serif;
+}
+
+/* Editorial Headings */
+.heading-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+}
+
+.heading-serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Chapter & Technical Meta */
+.chapter-meta {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--warm-neutral);
+}
+
+/* Atmospheric Renaissance Lighting Gradients */
+.bg-renaissance-hero {
+  background: 
+    radial-gradient(circle at 65% 35%, rgba(140, 38, 52, 0.25) 0%, rgba(195, 167, 125, 0.08) 40%, transparent 70%),
+    radial-gradient(circle at 20% 70%, rgba(143, 118, 80, 0.12) 0%, transparent 60%);
+}
+
+.bg-renaissance-glow {
+  background: radial-gradient(ellipse at 50% 50%, rgba(140, 38, 52, 0.18) 0%, rgba(20, 19, 16, 0) 70%);
+}
+
+.bg-renaissance-statement {
+  background: 
+    radial-gradient(ellipse at 50% 40%, #58161F 0%, #290B0F 50%, #110406 100%);
+}
+
+/* Editorial Glass & Depth */
+.editorial-surface {
+  background: rgba(20, 19, 16, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(241, 238, 232, 0.08);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-surface:hover {
+  border-color: rgba(195, 167, 125, 0.35);
+  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.8), 0 0 30px rgba(140, 38, 52, 0.15);
+}
+
+/* Subtle Film Grain */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #201E1A;
+  border-radius: 3px;
+  border: 1px solid rgba(241, 238, 232, 0.06);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8C2634;
+}
+
+/* Keyframe animations */
+@keyframes sceneReveal {
+  0% {
+    opacity: 0.8;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-scene-reveal {
+  animation: sceneReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Accessibility / Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
