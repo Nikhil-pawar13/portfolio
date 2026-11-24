@@ -217,9 +217,9 @@ export const portfolioData: PortfolioData = {
       {
         id: "email",
         label: "Email Dispatch",
-        value: "nikhil.contact@portfolio.dev",
-        href: "mailto:nikhil.contact@portfolio.dev",
-        isAvailable: false,
+        value: "nikhilpawar.sw@gmail.com",
+        href: "mailto:nikhilpawar.sw@gmail.com",
+        isAvailable: true,
       },
       {
         id: "github",

@@ -11,7 +11,7 @@ export const ContactSection: React.FC = () => {
   const [selectedTopic, setSelectedTopic] = useState("Internship");
   const [inquiryText, setInquiryText] = useState("");
 
-  const email = "nikhilpawar.dev@gmail.com";
+  const email = "nikhilpawar.sw@gmail.com";
 
   const topics = [
     { label: "Internship", subject: "Internship Opportunity // Nikhil Pawar" },
@@ -157,38 +157,79 @@ export const ContactSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Verified Channels Card */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-5 rounded-sm bg-[#141310] border border-white/10 flex items-start space-x-4">
-                <div className="p-2.5 rounded bg-[#0B0B0A] border border-[#C3A77D]/30 text-[#C3A77D]">
-                  <MapPin className="w-5 h-5" />
+            {/* Verified Channels & Direct Email Display */}
+            <div className="space-y-4">
+              {/* Prominent Direct Email Display Card */}
+              <div className="p-5 sm:p-6 rounded-sm bg-[#141310] border border-white/15 hover:border-[#C3A77D]/50 transition-colors flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
+                <div className="flex items-center space-x-4">
+                  <div className="p-3 rounded bg-[#0B0B0A] border border-[#C3A77D]/30 text-[#C3A77D]">
+                    <Mail className="w-5 h-5" />
+                  </div>
+                  <div className="space-y-0.5">
+                    <div className="text-[10px] font-sans uppercase tracking-widest text-[#7A756F] font-semibold">
+                      DIRECT EMAIL INBOX
+                    </div>
+                    <a
+                      href={`mailto:${email}`}
+                      className="font-sans font-bold text-base sm:text-lg text-[#F1EEE8] hover:text-[#C3A77D] transition-colors tracking-wide"
+                    >
+                      {email}
+                    </a>
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <div className="text-[10px] font-sans uppercase tracking-wider text-[#7A756F]">
-                    GEOGRAPHIC BASE
-                  </div>
-                  <div className="font-sans font-semibold text-sm text-[#F1EEE8]">
-                    Indore, Madhya Pradesh
-                  </div>
-                  <div className="text-xs font-sans text-[#B6B0A7] font-light">
-                    India &bull; UTC+05:30
-                  </div>
-                </div>
+
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex items-center space-x-2 py-2 px-3.5 rounded-sm bg-[#0B0B0A] hover:bg-[#181613] text-[#F1EEE8] border border-white/10 hover:border-[#C3A77D]/40 text-xs font-sans transition-colors"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[#C3A77D]" />
+                      <span className="text-[#C3A77D] font-medium">COPIED</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5 text-[#B6B0A7]" />
+                      <span>COPY</span>
+                    </>
+                  )}
+                </button>
               </div>
 
-              <div className="p-5 rounded-sm bg-[#141310] border border-white/10 flex items-start space-x-4">
-                <div className="p-2.5 rounded bg-[#0B0B0A] border border-[#C3A77D]/30 text-[#C3A77D]">
-                  <Clock className="w-5 h-5" />
+              {/* Geographic Base & Availability Status */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-5 rounded-sm bg-[#141310] border border-white/10 flex items-start space-x-4">
+                  <div className="p-2.5 rounded bg-[#0B0B0A] border border-[#C3A77D]/30 text-[#C3A77D]">
+                    <MapPin className="w-5 h-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-[10px] font-sans uppercase tracking-wider text-[#7A756F]">
+                      GEOGRAPHIC BASE
+                    </div>
+                    <div className="font-sans font-semibold text-sm text-[#F1EEE8]">
+                      Indore, Madhya Pradesh
+                    </div>
+                    <div className="text-xs font-sans text-[#B6B0A7] font-light">
+                      India &bull; UTC+05:30
+                    </div>
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <div className="text-[10px] font-sans uppercase tracking-wider text-[#7A756F]">
-                    AVAILABILITY STATUS
+
+                <div className="p-5 rounded-sm bg-[#141310] border border-white/10 flex items-start space-x-4">
+                  <div className="p-2.5 rounded bg-[#0B0B0A] border border-[#C3A77D]/30 text-[#C3A77D]">
+                    <Clock className="w-5 h-5" />
                   </div>
-                  <div className="font-sans font-semibold text-sm text-[#F1EEE8]">
-                    Open for Summer 2025/2026
-                  </div>
-                  <div className="text-xs font-sans text-[#C3A77D] font-light">
-                    Internships &bull; Collaborations
+                  <div className="space-y-1">
+                    <div className="text-[10px] font-sans uppercase tracking-wider text-[#7A756F]">
+                      AVAILABILITY STATUS
+                    </div>
+                    <div className="font-sans font-semibold text-sm text-[#F1EEE8]">
+                      Open for Summer 2025/2026
+                    </div>
+                    <div className="text-xs font-sans text-[#C3A77D] font-light">
+                      Internships &bull; Collaborations
+                    </div>
                   </div>
                 </div>
               </div>
