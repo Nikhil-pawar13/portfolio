@@ -1,288 +1,187 @@
 "use client";
 
-import React from "react";
-import { Project } from "@/types/portfolio";
-import { ArrowUpRight, Layers, Disc3, Timer } from "lucide-react";
+import React, { useState } from "react";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { ProjectItem } from "@/types/portfolio";
+import { GitHubIcon } from "@/components/ui/BrandIcons";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { MOTION_EASE } from "@/components/ui/ScrollReveal";
 
 interface ProjectCardProps {
-  project: Project;
-  onSelect: (project: Project) => void;
+  project: ProjectItem;
+  index: number;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect }) => {
+function getDomainLabel(project: ProjectItem): string {
+  if (!project.liveUrl) {
+    return `${project.id}.local`;
+  }
+  try {
+    return new URL(project.liveUrl).hostname;
+  } catch {
+    return project.id;
+  }
+}
+
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
+  const [imgError, setImgError] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  const mediaLeft = index % 2 === 1;
+  const domainLabel = getDomainLabel(project);
+
   return (
-    <div
-      onClick={() => onSelect(project)}
-      className="group relative cursor-pointer bg-[#101010] border border-white/15 hover:border-[#D91F32]/60 transition-all duration-500 rounded-sm overflow-hidden flex flex-col justify-between hover:-translate-y-2 hover:shadow-[0_20px_45px_-12px_rgba(217,31,50,0.25)]"
+    <motion.article
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : { duration: 0.65, ease: MOTION_EASE }
+      }
     >
-      {/* Sheen reflection sweep */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
-        <div className="absolute -inset-full top-0 bg-gradient-to-r from-transparent via-white/8 to-transparent transform -skew-x-12 group-hover:translate-x-full transition-transform duration-1000" />
-      </div>
+      <SpotlightCard
+        className="p-6 md:p-8"
+        surfaceGlowRadius={650}
+        borderGlowRadius={420}
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Media Frame: Browser Bezel + 16:9 Screenshot */}
+          <div
+            className={`lg:col-span-6 order-1 ${
+              mediaLeft ? "lg:order-1" : "lg:order-2"
+            }`}
+          >
+            <div className="rounded-xl overflow-hidden border border-white/10 bg-[#07070A] shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+              {/* Subtle Dark Browser Bezel Bar */}
+              <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-white/[0.03] border-b border-white/[0.08]">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                </div>
 
-      {/* Top Header metadata */}
-      <div className="p-5 pb-3 flex items-center justify-between border-b border-white/10">
-        <div className="flex items-center space-x-2">
-          <span className="font-body text-xs font-bold text-[#D91F32]">
-            {project.number}
-          </span>
-          <span className="text-[11px] font-body font-bold text-[#A39FA1] tracking-wider uppercase">
-            // {project.category}
-          </span>
-        </div>
-        <div className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-[#A39FA1] group-hover:text-[#F2F0EF] group-hover:border-[#D91F32] group-hover:bg-[#D91F32]/25 transition-all">
-          <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-        </div>
-      </div>
-
-      {/* Visual Project Preview Container */}
-      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-center">
-        <div className="w-full aspect-[16/10] bg-[#070707] border border-white/15 rounded-sm relative overflow-hidden group-hover:border-white/30 transition-colors">
-          
-          {/* 01: THE INFINITE MUSEUM PREVIEW */}
-          {project.previewType === "museum" && (
-            <div className="absolute inset-0 p-4 flex flex-col justify-between bg-gradient-to-br from-[#160408] via-[#070707] to-[#0A0A0A]">
-              {/* Background Graph Mesh */}
-              <div className="absolute inset-0 opacity-45">
-                <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <pattern id="grid-dots-2" width="24" height="24" patternUnits="userSpaceOnUse">
-                      <circle cx="2" cy="2" r="1.5" fill="#D91F32" opacity="0.4" />
-                    </pattern>
-                  </defs>
-                  <rect width="100%" height="100%" fill="url(#grid-dots-2)" />
-                  <line x1="20%" y1="30%" x2="50%" y2="50%" stroke="#D91F32" strokeWidth="1.5" strokeOpacity="0.5" strokeDasharray="3 3" />
-                  <line x1="50%" y1="50%" x2="80%" y2="35%" stroke="#D91F32" strokeWidth="1.5" strokeOpacity="0.5" />
-                  <line x1="50%" y1="50%" x2="65%" y2="80%" stroke="#F2F0EF" strokeWidth="1" strokeOpacity="0.3" />
-                  <circle cx="20%" cy="30%" r="5" fill="#D91F32" />
-                  <circle cx="50%" cy="50%" r="9" fill="#D91F32" />
-                  <circle cx="80%" cy="35%" r="6" fill="#F2F0EF" opacity="0.9" />
-                  <circle cx="65%" cy="80%" r="5" fill="#F2F0EF" opacity="0.7" />
-                </svg>
-              </div>
-
-              {/* Department Pills */}
-              <div className="relative z-10 flex items-center justify-between">
-                <span className="text-[10px] font-body font-bold tracking-wider px-2.5 py-0.5 bg-[#D91F32]/25 border border-[#D91F32]/50 text-[#F2F0EF] uppercase">
-                  GRAPH VISUALIZATION
-                </span>
-                <span className="text-[10px] font-body font-bold text-[#A39FA1]">
-                  52 EXHIBITS
+                <span className="px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-zinc-400 truncate max-w-[220px]">
+                  {domainLabel}
                 </span>
               </div>
 
-              {/* Node Focus Card */}
-              <div className="relative z-10 p-2.5 bg-[#121214]/95 border border-white/15 rounded backdrop-blur-sm self-center w-full max-w-[220px] space-y-1">
-                <div className="flex items-center space-x-1.5 text-[#D91F32]">
-                  <Layers className="w-3.5 h-3.5" />
-                  <span className="text-[11px] font-body font-bold tracking-wider">
-                    COMPUTATION &amp; MIND
-                  </span>
-                </div>
-                <div className="text-[10px] font-body text-[#A39FA1] truncate">
-                  Dep: Philosophy &bull; 112 Connections
-                </div>
-              </div>
+              {/* 16:9 Visual Frame */}
+              <div className="relative aspect-video w-full overflow-hidden bg-[#07070A]">
+                {/* Subtle Top Light-Sheen Reflection */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.07] opacity-60 group-hover:opacity-100 transition-opacity duration-500"
+                />
 
-              <div className="relative z-10 flex items-center justify-between text-[10px] font-body font-bold text-[#A39FA1]">
-                <span>CYTOSCAPE.JS</span>
-                <span className="text-[#D91F32]">112 CONNECTIONS</span>
-              </div>
-            </div>
-          )}
-
-          {/* 02: STUDYOS PREVIEW */}
-          {project.previewType === "studyos" && (
-            <div className="absolute inset-0 p-4 flex flex-col justify-between bg-gradient-to-br from-[#0c0d10] via-[#070707] to-[#141010]">
-              <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                <div className="flex items-center space-x-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#D91F32]" />
-                  <span className="text-[11px] font-body font-bold tracking-wider text-[#F2F0EF]">
-                    STUDYOS DASHBOARD
-                  </span>
-                </div>
-                <span className="text-[10px] font-body font-bold text-[#A39FA1]">
-                  FOCUS MODE
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2 my-auto">
-                <div className="bg-[#141416] p-2.5 rounded border border-white/10 space-y-1.5">
-                  <div className="text-[10px] font-body font-bold text-[#A39FA1] uppercase flex justify-between">
-                    <span>Active Sprint</span>
-                    <span className="text-[#D91F32]">25:00</span>
-                  </div>
-                  <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
-                    <div className="bg-[#D91F32] h-full w-2/3" />
-                  </div>
-                  <div className="text-[10px] font-body font-semibold text-[#F2F0EF] truncate">
-                    Data Structures Revision
-                  </div>
-                </div>
-
-                <div className="bg-[#141416] p-2.5 rounded border border-white/10 space-y-1.5">
-                  <div className="text-[10px] font-body font-bold text-[#A39FA1] uppercase">
-                    Courses
-                  </div>
-                  <div className="flex justify-between items-center text-[10px] font-body font-semibold text-[#F2F0EF]">
-                    <span>Algorithms</span>
-                    <span className="text-emerald-400 font-bold">92%</span>
-                  </div>
-                  <div className="flex justify-between items-center text-[10px] font-body font-semibold text-[#F2F0EF]">
-                    <span>Operating Sys</span>
-                    <span className="text-amber-400 font-bold">85%</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between text-[10px] font-body font-bold text-[#A39FA1]">
-                <span>FULL-STACK PRODUCTIVITY</span>
-                <span className="text-[#F2F0EF]">ACADEMIC ENGINE</span>
-              </div>
-            </div>
-          )}
-
-          {/* 03: WEBSITE TRACKING EXTENSION PREVIEW */}
-          {project.previewType === "tracker" && (
-            <div className="absolute inset-0 p-4 flex flex-col justify-between bg-gradient-to-br from-[#070707] via-[#0E0E0E] to-[#14080b]">
-              <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                <div className="flex items-center space-x-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
-                </div>
-                <span className="text-[10px] font-body font-bold text-[#D91F32] tracking-wider uppercase">
-                  MANIFEST V3 ACTIVE
-                </span>
-              </div>
-
-              <div className="my-auto space-y-2">
-                <div className="flex items-center justify-between bg-[#141414] p-2.5 rounded border border-white/10">
-                  <div className="flex items-center space-x-2">
-                    <Timer className="w-4 h-4 text-[#D91F32]" />
-                    <span className="text-[11px] font-body font-bold text-[#F2F0EF]">
-                      github.com
+                {!imgError ? (
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt}
+                    fill
+                    loading="eager"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    onError={() => setImgError(true)}
+                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-6 text-center bg-gradient-to-br from-[#0E0E12] via-[#19090C] to-[#07070A]">
+                    <span className="text-xl font-semibold tracking-tight text-[#F4F1EA]">
+                      {project.title}
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-red-500/10 border border-red-500/25 text-xs font-mono text-red-400/90">
+                      {domainLabel}
                     </span>
                   </div>
-                  <span className="text-[11px] font-body font-bold text-[#D91F32]">
-                    2h 14m
-                  </span>
-                </div>
+                )}
+              </div>
+            </div>
+          </div>
 
-                <div className="flex items-end gap-1.5 h-7 pt-1 px-1">
-                  {[40, 65, 30, 85, 95, 55, 75, 45, 90, 60].map((val, idx) => (
-                    <div
-                      key={idx}
-                      className="flex-1 rounded-t-sm"
-                      style={{
-                        height: `${val}%`,
-                        backgroundColor: val > 70 ? "#D91F32" : "#383838",
-                      }}
+          {/* Content Column */}
+          <div
+            className={`lg:col-span-6 order-2 ${
+              mediaLeft ? "lg:order-2" : "lg:order-1"
+            }`}
+          >
+            <div className="text-xs font-mono uppercase tracking-[0.18em] text-red-400/80 mb-2">
+              {project.number} {"//"} {project.category}
+            </div>
+
+            <h3 className="text-2xl md:text-3xl font-semibold tracking-tight text-[#F4F1EA] mb-3">
+              {project.title}
+            </h3>
+
+            <p className="text-[15px] leading-relaxed text-zinc-300 tracking-normal mb-5">
+              {project.description}
+            </p>
+
+            {project.bullets && project.bullets.length > 0 && (
+              <ul className="space-y-2.5 mb-6">
+                {project.bullets.map((bullet) => (
+                  <li
+                    key={bullet}
+                    className="flex items-start gap-3 text-sm leading-relaxed text-zinc-400 tracking-normal"
+                  >
+                    <span
+                      className="mt-2 w-1.5 h-1.5 rounded-full bg-red-500/70 shrink-0"
+                      aria-hidden="true"
                     />
-                  ))}
-                </div>
-              </div>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
 
-              <div className="flex items-center justify-between text-[10px] font-body font-bold text-[#A39FA1]">
-                <span>BROWSER TRACKER</span>
-                <span className="text-[#F2F0EF]">LOCAL PRIVACY FIRST</span>
-              </div>
-            </div>
-          )}
-
-          {/* 04: MOSS MUSIC PLAYER PREVIEW */}
-          {project.previewType === "moss" && (
-            <div className="absolute inset-0 p-4 flex flex-col justify-between bg-gradient-to-br from-[#0c0507] via-[#070707] to-[#18080c]">
-              <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                <div className="flex items-center space-x-1.5">
-                  <Disc3 className="w-4 h-4 text-[#D91F32] animate-spin" style={{ animationDuration: "6s" }} />
-                  <span className="text-[11px] font-body font-bold tracking-wider text-[#F2F0EF]">
-                    NOW PLAYING
-                  </span>
-                </div>
-                <span className="text-[10px] font-body font-bold text-[#D91F32]">
-                  WEB AUDIO API
+            {/* Standardized Tech Stack Pills */}
+            <div className="flex flex-wrap gap-2 mb-7">
+              {project.technologies.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1 text-xs rounded-md bg-white/[0.04] border border-white/10 text-zinc-300 font-sans"
+                >
+                  {tech}
                 </span>
-              </div>
-
-              <div className="my-auto space-y-2">
-                <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 rounded bg-[#220a0e] border border-[#D91F32]/40 flex items-center justify-center flex-shrink-0">
-                    <div className="w-4 h-4 rounded-full bg-[#D91F32]" />
-                  </div>
-                  <div className="truncate">
-                    <div className="text-xs font-body font-bold text-[#F2F0EF] truncate">
-                      Modulation In D Minor
-                    </div>
-                    <div className="text-[10px] font-body text-[#A39FA1]">
-                      Algorithmic Soundscape
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-end gap-1 h-8 pt-1">
-                  {[25, 60, 85, 40, 100, 75, 50, 90, 65, 30, 80, 45, 95, 70, 35].map(
-                    (height, i) => (
-                      <div
-                        key={i}
-                        className="flex-1 bg-[#D91F32] rounded-t-sm"
-                        style={{
-                          height: `${height}%`,
-                          opacity: i % 2 === 0 ? 0.95 : 0.65,
-                        }}
-                      />
-                    )
-                  )}
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between text-[10px] font-body font-bold text-[#A39FA1]">
-                <span>WEB MUSIC PLAYER</span>
-                <span className="text-[#F2F0EF]">HI-FI AUDIO</span>
-              </div>
+              ))}
             </div>
-          )}
 
+            {/* Action Buttons */}
+            <div className="flex flex-wrap items-center gap-3">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/btn inline-flex items-center gap-2 h-10 px-5 text-sm font-medium rounded-lg bg-[#F4F1EA] hover:bg-white text-[#07070A] transition-all duration-200 hover:shadow-[0_0_20px_rgba(220,38,38,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/70"
+                >
+                  <span>Live Demo</span>
+                  <ArrowUpRight
+                    className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              )}
+
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/btn inline-flex items-center gap-2 h-10 px-5 text-sm font-medium rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-[#F4F1EA] border border-white/15 hover:border-red-500/45 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/70"
+              >
+                <GitHubIcon className="w-4 h-4 text-zinc-300" />
+                <span>GitHub</span>
+                <ArrowUpRight
+                  className="w-4 h-4 text-red-400/90 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          </div>
         </div>
-      </div>
-
-      {/* Card Content & Text */}
-      <div className="p-5 pt-2 space-y-3">
-        <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#F2F0EF] tracking-tight group-hover:text-[#D91F32] transition-colors">
-          {project.title}
-        </h3>
-
-        <p className="text-xs font-body font-medium text-[#A39FA1] leading-relaxed line-clamp-2">
-          {project.shortDesc}
-        </p>
-
-        {/* Technology Pills */}
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          {project.technologies.slice(0, 3).map((tech) => (
-            <span
-              key={tech}
-              className="text-[11px] font-body font-semibold px-2.5 py-0.5 bg-[#161616] border border-white/10 text-[#F2F0EF] group-hover:border-white/20"
-            >
-              {tech}
-            </span>
-          ))}
-          {project.technologies.length > 3 && (
-            <span className="text-[11px] font-body font-bold px-1.5 py-0.5 text-[#D91F32]">
-              +{project.technologies.length - 3}
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* Bottom Action Footer */}
-      <div className="px-5 py-3 border-t border-white/10 flex items-center justify-between text-xs font-body font-bold text-[#A39FA1] group-hover:text-[#F2F0EF] transition-colors">
-        <span className="tracking-wider uppercase">
-          VIEW SPECIFICATIONS
-        </span>
-        <span className="text-[#D91F32] group-hover:translate-x-1 transition-transform">
-          &rarr;
-        </span>
-      </div>
-    </div>
+      </SpotlightCard>
+    </motion.article>
   );
 };

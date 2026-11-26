@@ -1,90 +1,66 @@
-export interface Project {
+export interface ProjectItem {
   id: string;
   number: string;
   title: string;
-  subtitle: string;
   category: string;
-  shortDesc: string;
-  fullDesc: string;
+  description: string;
+  bullets?: string[];
   technologies: string[];
-  metrics?: { label: string; value: string }[];
+  image: string;
+  imageAlt: string;
   liveUrl?: string;
-  githubUrl?: string;
-  previewType: "museum" | "studyos" | "tracker" | "moss";
-  featured?: boolean;
-  curatorialNote?: string;
+  githubUrl: string;
+}
+
+export interface NavLink {
+  id: string;
+  num: string;
+  label: string;
+  href: string;
+}
+
+export interface SkillGroup {
+  id: string;
+  title: string;
+  description: string;
+  items: string[];
 }
 
 export interface EducationItem {
   degree: string;
   institution: string;
   location: string;
-  graduationYear: string;
+  period: string;
   cgpa: string;
-  status: string;
-}
-
-export interface SkillItem {
-  name: string;
-  level?: string;
-  category: "core" | "framework" | "tool" | "soft";
-}
-
-export interface ProcessStep {
-  step: string;
-  title: string;
-  shortDesc: string;
-  detailedDesc: string;
-  focusArea: string;
-}
-
-export interface ContactChannel {
-  id: "email" | "github" | "linkedin" | "location";
-  label: string;
-  value: string;
-  href?: string;
-  isAvailable: boolean;
 }
 
 export interface PortfolioData {
-  brand: string;
   personal: {
     name: string;
     firstName: string;
     lastName: string;
-    role: string;
-    tagline: string;
-    intro: string;
-    aboutStatement: string;
-    interests: string[];
-    statement: string;
+    availabilityStatus: string;
+    heroRoleLine: string;
+    heroSubtitle: string;
+    bio: string;
     location: string;
-    status: string;
+    timezoneNote: string;
+    shortAvailability: string;
+    resumeUrl: string;
   };
-  chapters: {
-    id: string;
-    num: string;
-    label: string;
-    href: string;
-  }[];
-  heroStats: {
-    eyebrow: string;
-    quote: string;
-    projectAssociation: string;
-    metrics: { label: string; value: string }[];
-  };
-  projects: Project[];
+  navLinks: NavLink[];
+  projects: ProjectItem[];
   education: EducationItem;
-  skills: SkillItem[];
-  projectTechnologies: SkillItem[];
-  process: ProcessStep[];
+  skillGroups: SkillGroup[];
   contact: {
+    eyebrow: string;
     heading: string;
     subheading: string;
-    channels: ContactChannel[];
-  };
-  footer: {
-    copyright: string;
-    note: string;
+    email: string;
+    githubUrl: string;
+    githubDisplay: string;
+    linkedinUrl: string;
+    linkedinDisplay: string;
+    resumeUrl: string;
   };
 }

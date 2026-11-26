@@ -1,3 +1,5 @@
+> **HISTORICAL ARCHIVE NOTICE:** This design report reflects the initial November 2026 redesign draft prior to the Production Stabilization & Remediation audit (`FUSION_COMPREHENSIVE_AUDIT.md`) and `Release 01` remediation (`FUSION_REMEDIATION_REPORT.md`). Some details below (such as references to `Syne`, `C++`, `Python`, and `nikhilpawar.dev@gmail.com`) are superseded by `src/data/portfolio.ts` and `FUSION_REMEDIATION_REPORT.md`.
+
 # FUSION — A CREATIVE DIGITAL PORTFOLIO
 ## Complete Visual Redesign | Shopify Editions Winter '26 Inspired
 

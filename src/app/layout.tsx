@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
+const SITE_URL = "https://portfolio-ten-beta-giz7qbypuj.vercel.app";
+
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -18,31 +20,43 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "FUSION — Nikhil Pawar | Creative Digital Portfolio",
+  metadataBase: new URL(SITE_URL),
+  title: "Nikhil Pawar — Full-Stack Developer & CS Student",
   description:
-    "Where technology meets imagination. The creative engineering and software portfolio of Nikhil Pawar, Computer Science Student & Developer.",
+    "Software engineering portfolio of Nikhil Pawar. Computer Science undergraduate focused on Next.js, TypeScript, full-stack web applications, and local-first browser tools.",
   keywords: [
     "Nikhil Pawar",
-    "FUSION",
+    "Software Engineer",
+    "Full-Stack Developer",
     "Computer Science",
-    "Creative Technologist",
-    "Frontend Developer",
     "Next.js",
+    "TypeScript",
     "React",
-    "Software Portfolio",
+    "Portfolio",
   ],
-  authors: [{ name: "Nikhil Pawar" }],
+  authors: [{ name: "Nikhil Pawar", url: "https://github.com/Nikhil-pawar13" }],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "FUSION — Nikhil Pawar | Creative Digital Portfolio",
+    title: "Nikhil Pawar — Full-Stack Developer & CS Student",
     description:
-      "Where technology meets imagination. Personal portfolio of Nikhil Pawar.",
+      "Full-Stack Developer building fast, practical web applications with Next.js, TypeScript, and PostgreSQL.",
+    url: "/",
+    siteName: "Nikhil Pawar",
     type: "website",
     locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nikhil Pawar — Full-Stack Developer & CS Student",
+    description:
+      "Full-Stack Developer building fast, practical web applications with Next.js, TypeScript, and PostgreSQL.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0B0A",
+  themeColor: "#07070A",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -58,7 +72,7 @@ export default function RootLayout({
       lang="en"
       className={`${instrumentSans.variable} ${instrumentSerif.variable} scroll-smooth dark`}
     >
-      <body className="bg-[#0B0B0A] text-[#F1EEE8] font-sans antialiased selection:bg-[#8C2634] selection:text-[#F1EEE8] min-h-screen overflow-x-hidden">
+      <body className="bg-[#07070A] text-[#F4F1EA] font-sans antialiased selection:bg-[#DC2626]/35 selection:text-[#F4F1EA] min-h-screen overflow-x-hidden">
         {children}
       </body>
     </html>
